@@ -1,0 +1,2167 @@
+<!-- 1. Splash Screen -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetMatch — Conectando animais aos seus lares</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto bg-gradient-to-b from-lavanda-suave via-lavanda-suave/60 to-primary flex flex-col justify-between px-page-margin py-12 relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle decorative radial light -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-surface-container-lowest/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-azul-lavanda/25 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="h-8" aria-hidden="true"></div>
+
+    <!-- Center Brand Mark -->
+    <section class="flex flex-col items-center text-center gap-6 relative z-10">
+      <div class="w-28 h-28 rounded-2xl bg-surface-container-lowest shadow-lg flex items-center justify-center p-5">
+        <!-- PetMatch Paw + Heart Integrated Logo -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="Logotipo PetMatch: patinha integrada a um coração">
+          <!-- Outer soft heart -->
+          <path d="M32 56C32 56 10 42.4 10 24.8C10 17.6 15.6 12 22.4 12C26.7 12 30.2 14.2 32 17.4C33.8 14.2 37.3 12 41.6 12C48.4 12 54 17.6 54 24.8C54 42.4 32 56 32 56Z" fill="#EDDCFF" stroke="#8E1EA2" stroke-width="2.5" stroke-linejoin="round"></path>
+          <!-- Paw pads inside heart -->
+          <ellipse cx="23.5" cy="24.5" rx="2.8" ry="3.6" transform="rotate(-12 23.5 24.5)" fill="#8E1EA2"></ellipse>
+          <ellipse cx="32" cy="21.5" rx="2.8" ry="3.6" fill="#8E1EA2"></ellipse>
+          <ellipse cx="40.5" cy="24.5" rx="2.8" ry="3.6" transform="rotate(12 40.5 24.5)" fill="#8E1EA2"></ellipse>
+          <!-- Main paw pad shaped as inner heart -->
+          <path d="M32 42.5C32 42.5 23.5 37.2 23.5 31.8C23.5 29.4 25.4 27.5 27.8 27.5C29.5 27.5 31 28.4 32 29.8C33 28.4 34.5 27.5 36.2 27.5C38.6 27.5 40.5 29.4 40.5 31.8C40.5 37.2 32 42.5 32 42.5Z" fill="#8E1EA2"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-lavanda-suave tracking-tight">PetMatch</h1>
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-lavanda-suave max-w-[280px] text-balance">
+          Conectando animais aos seus lares.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Action / Progress -->
+    <footer class="flex flex-col items-center gap-5 relative z-10 pb-2">
+      <a href="../login-cadastro/LoginCadastro.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-lowest text-primary border border-outline-variant px-6 py-4 font-label text-label-lg shadow-md transition-transform duration-state-change active:scale-[0.98]">
+        <span data-design-text-token="label-lg">Começar agora</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary">Tecnologia inteligente para reencontros seguros</p>
+    </footer>
+  </main>
+
+
+</body></html>
+
+<!-- 2. Login e Cadastro -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-10 gap-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Brand Header -->
+    <header class="flex flex-col items-center text-center gap-5 pt-2">
+      <a href="../splash-screen/SplashScreen.html" class="inline-flex items-center gap-2.5" aria-label="Voltar para Splash">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-lavanda-suave to-primary p-2 flex items-center justify-center shadow-sm">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+            <path d="M32 56C32 56 10 42.4 10 24.8C10 17.6 15.6 12 22.4 12C26.7 12 30.2 14.2 32 17.4C33.8 14.2 37.3 12 41.6 12C48.4 12 54 17.6 54 24.8C54 42.4 32 56 32 56Z" fill="#FFFFFF"></path>
+            <ellipse cx="24" cy="24.5" rx="2.5" ry="3.2" fill="#8E1EA2"></ellipse>
+            <ellipse cx="32" cy="21.5" rx="2.5" ry="3.2" fill="#8E1EA2"></ellipse>
+            <ellipse cx="40" cy="24.5" rx="2.5" ry="3.2" fill="#8E1EA2"></ellipse>
+            <path d="M32 41C32 41 25 36.5 25 32C25 29.8 26.7 28.2 28.8 28.2C30.2 28.2 31.3 29 32 30.2C32.7 29 33.8 28.2 35.2 28.2C37.3 28.2 39 29.8 39 32C39 36.5 32 41 32 41Z" fill="#8E1EA2"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">PetMatch</span>
+      </a>
+
+      <div class="flex flex-col gap-2">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">Bem-vindo ao PetMatch</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-[300px] mx-auto">
+          Estamos aqui para ajudar você a encontrar quem ama.
+        </p>
+      </div>
+    </header>
+
+    <!-- Auth Form -->
+    <section class="flex flex-col gap-5">
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); window.location.href=&#39;../home/Home.html&#39;;">
+        <!-- Email Field -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">E-mail</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-[20px] text-on-surface-variant pointer-events-none">mail</span>
+            <input type="email" placeholder="camila.souza@email.com" value="camila.souza@email.com" inputmode="email" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant pl-11 pr-4 py-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Password Field -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Senha</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-[20px] text-on-surface-variant pointer-events-none">lock</span>
+            <input id="password-input" type="password" placeholder="Digite sua senha" value="••••••••••" autocomplete="current-password" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant pl-11 pr-11 py-3.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <button type="button" onclick="const inp = document.getElementById(&#39;password-input&#39;); inp.type = inp.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" aria-label="Mostrar ou ocultar senha" class="absolute right-3 text-on-surface-variant hover:text-on-surface p-1">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div class="flex justify-end">
+          <a href="#recuperar-senha" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Esqueci minha senha</a>
+        </div>
+
+        <!-- Primary CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] mt-1">
+          <span data-design-text-token="label-lg">Entrar</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 my-1">
+        <div class="h-px flex-1 bg-outline-variant/60"></div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ou</span>
+        <div class="h-px flex-1 bg-outline-variant/60"></div>
+      </div>
+
+      <!-- Google Sign-in Visual Option -->
+      <a href="../home/Home.html" data-component-id="button-social" data-component-type="button" data-component-variant="social" class="w-full inline-flex items-center justify-center gap-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"></path>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"></path>
+        </svg>
+        <span data-design-text-token="label-lg">Continuar com Google</span>
+      </a>
+    </section>
+
+    <!-- Create Account Footer -->
+    <footer class="flex flex-col items-center gap-3 pt-2">
+      <a href="../home/Home.html" data-component-id="button-tonal" data-component-type="button" data-component-variant="tonal" class="w-full inline-flex items-center justify-center rounded-full bg-primary-container/60 text-on-primary-container px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+        <span data-design-text-token="label-lg">Criar minha conta</span>
+      </a>
+    </footer>
+  </main>
+
+
+</body></html>
+
+<!-- 3. Home / Início -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-lavanda-suave to-primary p-1.5 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+            <path d="M32 56C32 56 10 42.4 10 24.8C10 17.6 15.6 12 22.4 12C26.7 12 30.2 14.2 32 17.4C33.8 14.2 37.3 12 41.6 12C48.4 12 54 17.6 54 24.8C54 42.4 32 56 32 56Z" fill="#FFFFFF"></path>
+            <path d="M32 41C32 41 25 36.5 25 32C25 29.8 26.7 28.2 28.8 28.2C30.2 28.2 31.3 29 32 30.2C32.7 29 33.8 28.2 35.2 28.2C37.3 28.2 39 29.8 39 32C39 36.5 32 41 32 41Z" fill="#8E1EA2"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">PetMatch</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+            Vila Mariana, SP
+          </span>
+        </div>
+      </div>
+
+      <a href="../notificacoes/Notificacoes.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notificações" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-6 pt-2 pb-6">
+      <!-- Greeting & Search -->
+      <section class="flex flex-col gap-4">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Olá! Vamos ajudar um pet hoje?
+        </h1>
+
+        <label class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[20px] text-primary pointer-events-none">search</span>
+          <input type="search" placeholder="Procure animais perdidos ou encontrados" class="w-full rounded-full bg-surface-container-lowest border border-outline-variant/70 pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/80 shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Two Big Action Cards -->
+      <section class="grid grid-cols-2 gap-3">
+        <a href="../cadastrar-perdido/CadastrarPerdido.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-outline-variant/50 flex flex-col justify-between gap-4 transition-transform duration-state-change hover:-translate-y-0.5">
+          <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center relative">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+            <span class="material-symbols-outlined text-[12px] absolute -bottom-1 -right-1 bg-surface-container-lowest text-primary rounded-full p-0.5 shadow-sm" aria-hidden="true">pets</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Perdi um animal</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Publicar alerta</p>
+          </div>
+        </a>
+
+        <a href="../cadastrar-encontrado/CadastrarEncontrado.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-lavanda-suave/35 p-4 border border-lavanda-suave flex flex-col justify-between gap-4 transition-transform duration-state-change hover:-translate-y-0.5">
+          <div class="w-11 h-11 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center relative shadow-sm">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[12px] absolute -bottom-1 -right-1 bg-primary text-on-primary rounded-full p-0.5" aria-hidden="true">pets</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Encontrei um animal</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ajudar no retorno</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Possíveis Correspondências (PetMatch Inteligente Highlight) -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Possíveis correspondências</h2>
+          <a href="../petmatch-inteligente/PetMatchInteligente.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Ver todas</a>
+        </div>
+
+        <a href="../petmatch-inteligente/PetMatchInteligente.html" data-component-id="card-action" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-gradient-to-br from-primary-container/70 via-surface-container-lowest to-tertiary-container/60 p-4 border border-azul-lavanda/60 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest px-3 py-1 border border-azul-lavanda/50">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold text-on-surface">PetMatch Inteligente</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="rounded-full bg-azul-lavanda text-on-azul-lavanda px-3 py-1 font-mono text-mono-sm tabular-nums">94% compatível</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-3 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor perdido" class="w-14 h-14 rounded-lg object-cover border-2 border-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8rQOtNuNbuU3LQlOfgYh6twQL_cxJSc4X_zqQpT1Sr1lC8EYHCGb-azya3k_iqqZm538Ih8KOUseFrWxCb-kbWRIm9WWSDBJJVf41L2usn0b0qXCBLzv7w9s8nkd-Lw15pHuYQxZC0a9nsEw0cs9ik-94HyWkDEKJuDphIX63TNBjWvEs0ZKdiHD_K3lmcqQORjXGPVBOcwfILjmogBGAseTukwsCfKXiB_-35Q3s7hNRLgd59t1h-2s" alt="Cão encontrado" class="w-14 h-14 rounded-lg object-cover border-2 border-surface-container-lowest">
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Golden encontrado próximo ao metrô</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 traços semelhantes • 600 m de distância</p>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Animais Próximos de Você -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Animais próximos de você</h2>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Ver mapa</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 items-stretch">
+          <a href="../detalhes-animal/DetalhesAnimal.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest p-2.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2.5">
+            <div class="relative overflow-hidden rounded-lg aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor, Golden Retriever" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute top-2 left-2 rounded-full bg-primary text-on-primary px-2.5 py-0.5 font-label text-body-sm font-semibold">Perdido</span>
+            </div>
+            <div class="flex flex-col gap-0.5 px-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Thor</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vila Mariana • 450 m</p>
+            </div>
+          </a>
+
+          <a href="../detalhes-animal/DetalhesAnimal.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest p-2.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2.5">
+            <div class="relative overflow-hidden rounded-lg aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Luna" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute top-2 left-2 rounded-full bg-azul-lavanda text-on-azul-lavanda px-2.5 py-0.5 font-label text-body-sm font-semibold">Encontrado</span>
+            </div>
+            <div class="flex flex-col gap-0.5 px-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Luna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paraíso • 780 m</p>
+            </div>
+          </a>
+
+          <a href="../detalhes-animal/DetalhesAnimal.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest p-2.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2.5">
+            <div class="relative overflow-hidden rounded-lg aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Bob • Caramelo" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute top-2 left-2 rounded-full bg-primary text-on-primary px-2.5 py-0.5 font-label text-body-sm font-semibold">Perdido</span>
+            </div>
+            <div class="flex flex-col gap-0.5 px-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Bob • Caramelo</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aclimação • 1,1 km</p>
+            </div>
+          </a>
+
+          <a href="../detalhes-animal/DetalhesAnimal.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest p-2.5 shadow-sm border border-outline-variant/40 flex flex-col gap-2.5">
+            <div class="relative overflow-hidden rounded-lg aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Mingau" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute top-2 left-2 rounded-full bg-azul-lavanda text-on-azul-lavanda px-2.5 py-0.5 font-label text-body-sm font-semibold">Encontrado</span>
+            </div>
+            <div class="flex flex-col gap-0.5 px-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Mingau</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Moema • 1,6 km</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 options) -->
+    <nav aria-label="Navegação principal" class="relative mt-auto w-full z-30 bg-surface-container-lowest border-t border-outline-variant/60 px-4 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/Home.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">map</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Mapa</span>
+          </a>
+        </li>
+        <li>
+          <a href="../cadastrar-perdido/CadastrarPerdido.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Cadastrar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- 4. Cadastrar Animal Perdido -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Animal Perdido — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex items-center gap-3">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cadastrar animal perdido</h1>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-5 pt-2">
+      <!-- Type Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-surface-container">
+        <a href="../cadastrar-perdido/CadastrarPerdido.html" aria-current="page" class="rounded-full bg-primary text-on-primary py-2.5 text-center font-label text-label-lg shadow-sm">
+          <span data-design-text-token="label-lg">Animal perdido</span>
+        </a>
+        <a href="../cadastrar-encontrado/CadastrarEncontrado.html" class="rounded-full text-on-surface-variant py-2.5 text-center font-label text-label-lg hover:text-on-surface">
+          <span data-design-text-token="label-lg">Animal encontrado</span>
+        </a>
+      </div>
+
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); window.location.href=&#39;../detalhes-animal/DetalhesAnimal.html&#39;;">
+        <!-- Photo Upload -->
+        <label class="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-lavanda-suave bg-surface-container-lowest p-6 text-center cursor-pointer hover:bg-primary-container/20 transition-colors duration-state-change">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+          </div>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Adicionar fotografia do animal</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Foto nítida ajuda a IA a encontrar correspondências</span>
+          <input type="file" accept="image/*" class="sr-only">
+        </label>
+
+        <!-- Nome do animal -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nome do animal</span>
+          <input type="text" placeholder="Ex.: Thor" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Espécie -->
+        <fieldset class="flex flex-col gap-2">
+          <legend data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-1">Espécie</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" aria-pressed="true" class="rounded-full bg-primary text-on-primary py-2.5 px-3 font-label text-label-lg">Cachorro</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface py-2.5 px-3 font-label text-label-lg">Gato</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface py-2.5 px-3 font-label text-label-lg">Outro</button>
+          </div>
+        </fieldset>
+
+        <!-- Raça & Porte -->
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Raça</span>
+            <input type="text" placeholder="Ex.: Golden" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Porte</span>
+            <select class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-3 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option>Pequeno</option>
+              <option selected>Médio</option>
+              <option>Grande</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Cor e características físicas -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Cor e características físicas</span>
+          <input type="text" placeholder="Ex.: Dourado, coleira azul, mancha branca" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Data e Última localização -->
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Desaparecimento</span>
+            <input type="date" value="2026-12-06" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-3 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Contato</span>
+            <input type="tel" placeholder="(11) 99999-0000" inputmode="numeric" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-3 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Última localização</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-[20px] text-primary pointer-events-none">location_on</span>
+            <input type="text" placeholder="Rua Vergueiro, Vila Mariana — SP" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Descrição adicional -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Descrição adicional</span>
+          <textarea rows="3" placeholder="Comportamento, temperamento, se responde pelo nome..." class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-4 font-label text-label-lg shadow-sm mt-2 transition-colors duration-state-change hover:opacity-90 active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Publicar animal perdido</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant/60 px-4 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">map</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Mapa</span>
+          </a>
+        </li>
+        <li>
+          <a href="../cadastrar-perdido/CadastrarPerdido.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">Cadastrar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- 9. Notificações -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Notificações</h1>
+      </div>
+      <button type="button" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Marcar lidas</button>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-3 pt-2">
+      <!-- Notification 1: AI Match (Unread) -->
+      <a href="../petmatch-inteligente/PetMatchInteligente.html" class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-azul-lavanda/70 flex items-start gap-3.5 relative">
+        <div class="w-11 h-11 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="flex flex-col gap-1 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Possível correspondência (94%)</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-label="Não lida"></span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Um Golden Retriever semelhante ao Thor foi registrado próximo ao metrô Paraíso.
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant/80">Há 12 min</span>
+        </div>
+      </a>
+
+      <!-- Notification 2: Nearby Alert (Unread) -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-outline-variant/50 flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+        </div>
+        <div class="flex flex-col gap-1 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Alerta próximo a você</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-label="Não lida"></span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Luna (Siamês) foi encontrada a 780 m da sua região em Vila Mariana.
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant/80">Há 1 hora</span>
+        </div>
+      </a>
+
+      <!-- Notification 3: Message -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="rounded-xl bg-surface-container-lowest/80 p-4 border border-outline-variant/40 flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-full bg-lavanda-suave/45 text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        </div>
+        <div class="flex flex-col gap-1 flex-1">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Nova mensagem de Rafael M.</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            &#34;Olá Camila! Vi um cão parecido perto da praça agora há pouco, posso enviar outra foto.&#34;
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant/80">Ontem, 19:40</span>
+        </div>
+      </a>
+
+      <!-- Notification 4: System Confirmation -->
+      <div class="rounded-xl bg-surface-container-lowest/80 p-4 border border-outline-variant/40 flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+        </div>
+        <div class="flex flex-col gap-1 flex-1">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Alerta do Thor publicado</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Sua ocorrência já está visível no mapa para moradores em um raio de 5 km.
+          </p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant/80">06/12/2026</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- 10. Perfil do Usuário -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Usuário — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Perfil</h1>
+      <a href="../notificacoes/Notificacoes.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notificações" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-6">
+      <!-- User Profile Card -->
+      <section class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-outline-variant/40 flex items-center gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzuzGFY8Ovcdtu8NJvM_R--U-2Pw1dXhiJJ1mqNAtW2F01U2HduhDI96ooKNX_i9YIFAFl71twnknCw_zEt18tV5xCWahvVjJBmXYz9VD8_ZPyUnBbGDfKPzf05GsZTADED8vYIi9qb-Q6BYFR00YJYLf2DgsUb136iDw1lvV2a4YC9i1hq-TFysDSFHUjHM1dFl_qzqj7_7OI-cEzsD0rL9q2Vbjvm7NOROdsqtavn_NVqfI1TyYIfSj3pQ" alt="Camila Souza" class="w-16 h-16 rounded-full object-cover border-2 border-lavanda-suave shrink-0">
+        <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Camila Souza</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">camila.souza@email.com</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary font-medium">Vila Mariana, São Paulo</p>
+        </div>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <div class="rounded-xl bg-surface-container-lowest p-3 text-center border border-outline-variant/40 flex flex-col gap-0.5">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">1</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Meus pets</span>
+        </div>
+        <div class="rounded-xl bg-surface-container-lowest p-3 text-center border border-outline-variant/40 flex flex-col gap-0.5">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">2</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ocorrências</span>
+        </div>
+        <div class="rounded-xl bg-surface-container-lowest p-3 text-center border border-outline-variant/40 flex flex-col gap-0.5">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">3</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Favoritos</span>
+        </div>
+      </section>
+
+      <!-- Account Menu List -->
+      <section class="rounded-xl bg-surface-container-lowest shadow-sm border border-outline-variant/40 divide-y divide-outline-variant/40 overflow-hidden">
+        <a href="../detalhes-animal/DetalhesAnimal.html" class="flex items-center justify-between p-4 hover:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">pets</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Meus animais cadastrados</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../mapa-ocorrencias/MapaOcorrencias.html" class="flex items-center justify-between p-4 hover:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">campaign</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Minhas ocorrências</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../home/Home.html" class="flex items-center justify-between p-4 hover:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">favorite</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Favoritos</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#configuracoes" class="flex items-center justify-between p-4 hover:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">settings</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Configurações</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#privacidade" class="flex items-center justify-between p-4 hover:bg-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">shield</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Privacidade e segurança</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Sign Out Button -->
+      <a href="../login-cadastro/LoginCadastro.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-error-container text-on-error-container px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Sair da conta</span>
+      </a>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant/60 px-4 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">map</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Mapa</span>
+          </a>
+        </li>
+        <li>
+          <a href="../cadastrar-perdido/CadastrarPerdido.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Cadastrar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- 5. Cadastrar Animal Encontrado -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Animal Encontrado — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex items-center gap-3">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cadastrar animal encontrado</h1>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-5 pt-2">
+      <!-- Type Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-surface-container">
+        <a href="../cadastrar-perdido/CadastrarPerdido.html" class="rounded-full text-on-surface-variant py-2.5 text-center font-label text-label-lg hover:text-on-surface">
+          <span data-design-text-token="label-lg">Animal perdido</span>
+        </a>
+        <a href="../cadastrar-encontrado/CadastrarEncontrado.html" aria-current="page" class="rounded-full bg-primary text-on-primary py-2.5 text-center font-label text-label-lg shadow-sm">
+          <span data-design-text-token="label-lg">Animal encontrado</span>
+        </a>
+      </div>
+
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault(); window.location.href=&#39;../petmatch-inteligente/PetMatchInteligente.html&#39;;">
+        <!-- Photo Upload -->
+        <label class="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-azul-lavanda bg-surface-container-lowest p-6 text-center cursor-pointer hover:bg-tertiary-container/30 transition-colors duration-state-change">
+          <div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </div>
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Fotografia do animal encontrado</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cruzaremos automaticamente com alertas próximos</span>
+          <input type="file" accept="image/*" class="sr-only">
+        </label>
+
+        <!-- Espécie -->
+        <fieldset class="flex flex-col gap-2">
+          <legend data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface mb-1">Espécie</legend>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" aria-pressed="true" class="rounded-full bg-primary text-on-primary py-2.5 px-3 font-label text-label-lg">Cachorro</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface py-2.5 px-3 font-label text-label-lg">Gato</button>
+            <button type="button" aria-pressed="false" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface py-2.5 px-3 font-label text-label-lg">Outro</button>
+          </div>
+        </fieldset>
+
+        <!-- Cor -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Cor predominante</span>
+          <input type="text" placeholder="Ex.: Dourado claro, caramelo, branco" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Características -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Características</span>
+          <input type="text" placeholder="Ex.: Sem coleira, porte médio, dócil" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Local onde foi encontrado -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Local onde foi encontrado</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-[20px] text-primary pointer-events-none">location_on</span>
+            <input type="text" placeholder="Av. Paulista, próximo ao metrô Paraíso" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Data -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Data do encontro</span>
+          <input type="date" value="2026-12-07" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Descrição -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Descrição</span>
+          <textarea rows="3" placeholder="Informe se o pet está abrigado com você ou apenas avistado no local..." class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-4 font-label text-label-lg shadow-sm mt-2 transition-colors duration-state-change hover:opacity-90 active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Cadastrar animal encontrado</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant/60 px-4 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">map</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Mapa</span>
+          </a>
+        </li>
+        <li>
+          <a href="../cadastrar-perdido/CadastrarPerdido.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">Cadastrar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- 6. Mapa de Ocorrências -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Ocorrências — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Search & Filters Overlay -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex flex-col gap-3 border-b border-outline-variant/40">
+      <div class="flex items-center justify-between gap-2">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Mapa de ocorrências</h1>
+        <span data-design-text-token="mono-sm" class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-1 font-mono text-mono-sm tabular-nums">12 ativas</span>
+      </div>
+
+      <label class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-[20px] text-primary pointer-events-none">search</span>
+        <input type="search" placeholder="Buscar por bairro, rua ou região" value="Vila Mariana, São Paulo" class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+      </label>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="shrink-0 rounded-full bg-primary text-on-primary px-4 py-1.5 font-label text-label-lg">
+          <span data-design-text-token="label-lg">Todos</span>
+        </button>
+        <button data-component-id="chip-filter-inactive" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 font-label text-label-lg">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Perdidos</span>
+        </button>
+        <button data-component-id="chip-filter-inactive" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant px-3.5 py-1.5 font-label text-label-lg">
+          <span class="w-2 h-2 rounded-full bg-azul-lavanda" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Encontrados</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stylized Vector Map Canvas -->
+    <main class="flex-1 flex flex-col justify-between relative min-h-[540px] bg-surface-container-high/50 overflow-hidden">
+      <!-- Map Grid & Street Vector Artwork -->
+      <svg viewBox="0 0 390 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-[360px] object-cover" aria-label="Mapa ilustrativo da região de Vila Mariana com marcadores de ocorrências">
+        <!-- Base Map Ground -->
+        <rect width="390" height="420" fill="#F2ECF9"></rect>
+        <!-- Park Blocks -->
+        <rect x="24" y="32" width="108" height="84" rx="14" fill="#E3D8F1"></rect>
+        <rect x="255" y="190" width="110" height="92" rx="16" fill="#E3D8F1"></rect>
+        <!-- Urban Blocks -->
+        <rect x="150" y="28" width="88" height="60" rx="8" fill="#EAE7EF"></rect>
+        <rect x="256" y="28" width="108" height="72" rx="8" fill="#EAE7EF"></rect>
+        <rect x="30" y="140" width="96" height="74" rx="8" fill="#EAE7EF"></rect>
+        <rect x="148" y="112" width="90" height="86" rx="8" fill="#EAE7EF"></rect>
+        <rect x="30" y="236" width="104" height="68" rx="8" fill="#EAE7EF"></rect>
+        <rect x="154" y="218" width="84" height="78" rx="8" fill="#EAE7EF"></rect>
+        <!-- Major Avenues -->
+        <path d="M0 108L390 96" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M138 0L142 420" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M0 222L390 202" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path>
+        <path d="M246 0L244 420" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"></path>
+        <path d="M0 318L390 308" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"></path>
+        <!-- Search Radius Ring -->
+        <circle cx="195" cy="170" r="95" fill="#C9B5E0" fill-opacity="0.18" stroke="#8E1EA2" stroke-opacity="0.35" stroke-dasharray="5 5" stroke-width="1.5"></circle>
+        <!-- User Location Dot -->
+        <circle cx="195" cy="170" r="10" fill="#FFFFFF" stroke="#8E1EA2" stroke-width="3"></circle>
+        <circle cx="195" cy="170" r="4" fill="#8E1EA2"></circle>
+      </svg>
+
+      <!-- Custom Pet Markers Positioned on Map -->
+      <!-- Purple Marker 1: Perdido (Thor) -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="absolute top-[72px] left-24 flex flex-col items-center group" aria-label="Thor, perdido a 450 metros">
+        <div class="w-11 h-11 rounded-full bg-primary p-0.5 shadow-md ring-2 ring-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor" class="w-full h-full rounded-full object-cover">
+        </div>
+        <span class="mt-1 rounded-full bg-primary text-on-primary px-2 py-0.5 font-mono text-body-sm shadow-sm">Thor</span>
+      </a>
+
+      <!-- Lavender-Blue Marker 2: Encontrado (Luna) -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="absolute top-[120px] right-12 flex flex-col items-center" aria-label="Luna, encontrada a 780 metros">
+        <div class="w-11 h-11 rounded-full bg-azul-lavanda p-0.5 shadow-md ring-2 ring-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBvQiPq3OAqWHHscp8jq8tD_u75ZLGyyOl3AIxyVHyBX4sf7B2vPKmJWMfWw_z3Vjltcn7ysi2iMLHiAgL2LPjCYqIaTQ-nyoUIvVjuCUxJ8crmEmS8w4ehi6EvK5BOAUOsZZxoWqOtJeS0h37f6jjCdhs-F_O1J753pij6qiASr9-Aw6XaR3csdapCxTUv3gWjTrkTgsTfnlvcq8KzsCRB1nky7Bgk_Rw7qwBtr-6XdlnzYB1rTzzTqs" alt="Luna" class="w-full h-full rounded-full object-cover">
+        </div>
+        <span class="mt-1 rounded-full bg-azul-lavanda text-on-azul-lavanda px-2 py-0.5 font-mono text-body-sm shadow-sm">Luna</span>
+      </a>
+
+      <!-- Purple Marker 3: Perdido (Bob) -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="absolute top-52 left-10 flex flex-col items-center" aria-label="Bob, perdido a 1,1 km">
+        <div class="w-10 h-10 rounded-full bg-primary p-0.5 shadow-md ring-2 ring-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3VQ22ugOxHN8C4__hU3BflhRrVeIC09LMTFlYQ9LwO2-964uy7PT0ajiOVEp14I9q3dMbjio8jLgLCbvHHEHcU6B9Rlajo-vgHVkymyfmTBF0mdHDFGw20GR2ofVv5_ERRannWoSkSkf1ScmzDXmxCz0__aMgm42X7UPQ_plYfesPNf74158PddnkMiBtHJb0hvR8-ttKSSk26Xfq_1TN8UCckDS9zGy5mkaz0LFR5E5salArOSmoYpY" alt="Bob" class="w-full h-full rounded-full object-cover">
+        </div>
+      </a>
+
+      <!-- Lavender-Blue Marker 4: Encontrado (Mingau) -->
+      <a href="../detalhes-animal/DetalhesAnimal.html" class="absolute top-56 right-24 flex flex-col items-center" aria-label="Mingau, encontrado a 1,6 km">
+        <div class="w-10 h-10 rounded-full bg-azul-lavanda p-0.5 shadow-md ring-2 ring-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvt9d83T8uRo3j21EGbTtcABdn9vKQ9f4EDZijOdh0XCJ3ne946kfnlBIF_WVaP8u5kG5ceEM8QU0xf-63knXgsYcbzdcVHPb9zozs0fNtPYWdsJ3FBvFOsOIsGcl4cB0F5tCpneBEphIFG5lPrNYrV13yZrb3B7lE6wSUlyO3jkUGpaO0y8DVqXLjlxhmqau_GyGb_lE9z9scZ694rgOJ_eeQldNuB_YSxn0oqdvf7jAo1pn7KZExUiNK" alt="Mingau" class="w-full h-full rounded-full object-cover">
+        </div>
+      </a>
+
+      <!-- Bottom Occurrence Cards Carousel -->
+      <section class="px-page-margin pb-4 pt-2 flex flex-col gap-2.5 bg-gradient-to-t from-surface via-surface to-transparent">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Ocorrências na região</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Raio de 2 km</span>
+        </div>
+
+        <div class="flex gap-3 overflow-x-auto pb-1">
+          <a href="../detalhes-animal/DetalhesAnimal.html" class="shrink-0 w-72 rounded-xl bg-surface-container-lowest p-3 shadow-sm border border-outline-variant/50 flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor" class="w-16 h-16 rounded-lg object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Thor</span>
+                <span data-design-text-token="body-sm" class="rounded-full bg-primary text-on-primary px-2 py-0.5 font-label text-body-sm font-semibold">Perdido</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Golden Retriever • Coleira azul</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">~450 m de você</p>
+            </div>
+          </a>
+
+          <a href="../detalhes-animal/DetalhesAnimal.html" class="shrink-0 w-72 rounded-xl bg-surface-container-lowest p-3 shadow-sm border border-outline-variant/50 flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBvQiPq3OAqWHHscp8jq8tD_u75ZLGyyOl3AIxyVHyBX4sf7B2vPKmJWMfWw_z3Vjltcn7ysi2iMLHiAgL2LPjCYqIaTQ-nyoUIvVjuCUxJ8crmEmS8w4ehi6EvK5BOAUOsZZxoWqOtJeS0h37f6jjCdhs-F_O1J753pij6qiASr9-Aw6XaR3csdapCxTUv3gWjTrkTgsTfnlvcq8KzsCRB1nky7Bgk_Rw7qwBtr-6XdlnzYB1rTzzTqs" alt="Luna" class="w-16 h-16 rounded-lg object-cover shrink-0">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Luna</span>
+                <span data-design-text-token="body-sm" class="rounded-full bg-azul-lavanda text-on-azul-lavanda px-2 py-0.5 font-label text-body-sm font-semibold">Encontrado</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Siamês • Olhos azuis</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">~780 m de você</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant/60 px-4 py-2">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="../mapa-ocorrencias/MapaOcorrencias.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">Mapa</span>
+          </a>
+        </li>
+        <li>
+          <a href="../cadastrar-perdido/CadastrarPerdido.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Cadastrar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            <span data-design-text-token="body-sm" class="font-label text-body-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- 7. PetMatch Inteligente -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetMatch Inteligente — Correspondências</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 px-page-margin pt-4 pb-3 flex items-center justify-between gap-3">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant/60 shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-tertiary-container text-on-tertiary-container px-3.5 py-1.5 border border-azul-lavanda/60">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="body-sm" class="font-label text-body-sm font-semibold">PetMatch Inteligente</span>
+      </div>
+      <div class="w-10" aria-hidden="true"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-5 pt-2">
+      <!-- Title -->
+      <section class="flex flex-col gap-2">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Encontramos possíveis correspondências!
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Nossa visão computacional comparou pelagem, formato do focinho e proximidade geográfica.
+        </p>
+      </section>
+
+      <!-- Side-by-Side Comparison Card -->
+      <section class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-azul-lavanda/60 flex flex-col gap-4">
+        <!-- Compatibility Score Indicator -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Índice de compatibilidade</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">94% semelhante</span>
+          </div>
+          <div class="w-24 h-2.5 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full w-[94%] rounded-full bg-gradient-to-r from-azul-lavanda to-primary"></div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Photos -->
+        <div class="grid grid-cols-2 gap-3 relative">
+          <div class="flex flex-col gap-2">
+            <div class="relative rounded-lg overflow-hidden aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor cadastrado como perdido" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute bottom-2 left-2 rounded-full bg-primary text-on-primary px-2.5 py-0.5 font-label text-body-sm font-semibold">Perdido</span>
+            </div>
+            <div class="px-0.5">
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Thor</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vila Mariana • 06/12</p>
+            </div>
+          </div>
+
+          <!-- Center AI Match Connector Badge -->
+          <div class="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-surface-container-lowest border-2 border-azul-lavanda shadow-md flex items-center justify-center text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="relative rounded-lg overflow-hidden aspect-[4/3] bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8rQOtNuNbuU3LQlOfgYh6twQL_cxJSc4X_zqQpT1Sr1lC8EYHCGb-azya3k_iqqZm538Ih8KOUseFrWxCb-kbWRIm9WWSDBJJVf41L2usn0b0qXCBLzv7w9s8nkd-Lw15pHuYQxZC0a9nsEw0cs9ik-94HyWkDEKJuDphIX63TNBjWvEs0ZKdiHD_K3lmcqQORjXGPVBOcwfILjmogBGAseTukwsCfKXiB_-35Q3s7hNRLgd59t1h-2s" alt="Animal encontrado próximo ao metrô" class="w-full h-full object-cover">
+              <span data-design-text-token="body-sm" class="absolute bottom-2 left-2 rounded-full bg-azul-lavanda text-on-azul-lavanda px-2.5 py-0.5 font-label text-body-sm font-semibold">Encontrado</span>
+            </div>
+            <div class="px-0.5">
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Avistado hoje</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paraíso • 600 m</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlighted Matching Characteristics -->
+        <div class="flex flex-col gap-2 pt-1">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Características semelhantes destacadas</span>
+          <div class="flex flex-wrap gap-2">
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-body-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              Pelagem dourada
+            </span>
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-body-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              Porte médio/grande
+            </span>
+            <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-body-sm font-semibold">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+              Mesmo perímetro (600 m)
+            </span>
+          </div>
+        </div>
+
+        <!-- Location & Comparison Details -->
+        <div class="rounded-lg bg-surface p-3 flex flex-col gap-1.5 border border-outline-variant/40">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Distância entre registros</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">600 metros</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Diferença de horário</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14 horas</span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <a href="../detalhes-animal/DetalhesAnimal.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">Ver correspondência</span>
+        </a>
+      </section>
+
+      <!-- Required Disclaimer Alert -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-3 rounded-lg bg-tertiary-container text-on-tertiary-container p-4 border border-azul-lavanda/60">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-pretty">
+          A semelhança é uma sugestão e precisa ser confirmada pelos responsáveis.
+        </span>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
+
+<!-- 8. Detalhes do Animal -->
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Animal — PetMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8E1EA2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDDCFF',
+        'on-primary-container': '#35003F',
+        'lavanda-suave': '#C9B5E0',
+        'on-lavanda-suave': '#292536',
+        'azul-lavanda': '#9FA0FF',
+        'on-azul-lavanda': '#1D192A',
+        'tertiary-container': '#E1DFFF',
+        'on-tertiary-container': '#0A0169',
+        'surface': '#F8F5FC',
+        'on-surface': '#292536',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container': '#EAE7EF',
+        'surface-container-high': '#E7DFF6',
+        'on-surface-variant': '#494457',
+        'outline': '#7A7488',
+        'outline-variant': '#CAC3DA',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#1B6E43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5E2',
+        'on-success-container': '#0A3820',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Hero Photo with Contextual Controls -->
+    <div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMZy3TlglK9udCtUUfjxrS92nFLdpCnBJtiYKwQUIj_-EP1R5K8srC8xCoqzceHYdXL6FLRzUMqAltD3tTlpRNVF5RlptS9QoK_Dm5P3hC8toBIkWKwQJoN7vPeAOpkTOf3VUPaFSgYJldEzAJkhOO_NJo5EYIPEzSkUuM7J1_luGFkTARO50k5_C6_Lg7qb6p7jGtp2jaCheAEStwDm0MW4M-x1shF1pXSgkVsqyeuHjB1BGLlsOWTQ" alt="Thor, Golden Retriever perdido" class="w-full h-full object-cover">
+      <div class="absolute inset-x-0 top-0 p-4 flex items-center justify-between">
+        <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface shadow-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <button type="button" aria-label="Favoritar animal" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-primary shadow-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Detail Content -->
+    <main class="px-page-margin flex flex-col gap-5 -mt-5 relative z-10">
+      <!-- Title & Status Card -->
+      <section class="rounded-xl bg-surface-container-lowest p-5 shadow-sm border border-outline-variant/40 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Thor</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex items-center gap-1">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+              Vila Mariana, São Paulo • ~450 m
+            </p>
+          </div>
+          <span data-design-text-token="label-lg" class="shrink-0 rounded-full bg-primary text-on-primary px-3.5 py-1 font-label text-label-lg">Perdido</span>
+        </div>
+
+        <!-- Attributes Grid -->
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline-variant/40">
+          <div class="rounded-lg bg-surface p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Espécie</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Cachorro</span>
+          </div>
+          <div class="rounded-lg bg-surface p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Raça</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Golden Retriever</span>
+          </div>
+          <div class="rounded-lg bg-surface p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cor</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Dourado claro</span>
+          </div>
+          <div class="rounded-lg bg-surface p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Porte</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Médio / Grande</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Date & Approximate Location -->
+      <section class="rounded-xl bg-surface-container-lowest p-4 shadow-sm border border-outline-variant/40 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Data da ocorrência</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">06/12/2026 às 17:30</span>
+          </div>
+        </div>
+        <a href="../mapa-ocorrencias/MapaOcorrencias.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Ver no mapa</a>
+      </section>
+
+      <!-- Description -->
+      <section class="rounded-xl bg-surface-container-lowest p-5 shadow-sm border border-outline-variant/40 flex flex-col gap-2">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Descrição</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Thor é muito dócil, atende pelo nome e estava usando uma coleira azul-marinho sem plaquinha no momento em que escapou próximo à Rua Vergueiro.
+        </p>
+      </section>
+
+      <!-- Actions -->
+      <section class="flex flex-col gap-3 pt-1">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-4 font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+          <span data-design-text-token="label-lg">Entrar em contato com o responsável</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-lowest text-primary border border-outline-variant px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container/40">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          <span data-design-text-token="label-lg">Compartilhar ocorrência</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

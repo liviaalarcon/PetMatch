@@ -1,0 +1,6 @@
+{
+  "name": "PetMatch",
+  "description": "Plataforma inteligente para conectar animais perdidos e encontrados aos seus lares com mapa de ocorrências e correspondência visual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
